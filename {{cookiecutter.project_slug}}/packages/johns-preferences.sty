@@ -70,8 +70,15 @@
         \commexo_makeboldupright:n { #1 }
        }
        {
-        % none of the above, just issue #1
-        #1 % fall back
+        % if not, we check if it's a digit
+        \tl_if_in:VnTF \g_commexo_digits_tl { #1 }
+         {
+          \boldsymbol { #1 } % a digit
+         }
+         {
+          % none of the above, just issue #1
+          #1 % fall back
+         }
        }
      }
    }
@@ -85,6 +92,7 @@
 \tl_new:N \g_commexo_latin_tl
 \tl_new:N \g_commexo_ucgreek_tl
 \tl_new:N \g_commexo_lcgreek_tl
+\tl_new:N \g_commexo_digits_tl
 \tl_gset:Nn \g_commexo_latin_tl
  {
   ABCDEFGHIJKLMNOPQRSTUVWXYZ
@@ -100,7 +108,12 @@
   \lambda\mu\nu\xi\pi\rho\sigma\tau\upsilon\phi\chi\psi\omega
   \varepsilon\vartheta\varpi\varphi\varsigma\varrho
  }
+\tl_gset:Nn \g_commexo_digits_tl
+ {
+  0123456789
+ }
  \ExplSyntaxOff
+
 
 % Setting the format of laplace variables
 % unsure of the best way of formatting, the main issue here is if a Laplace variable is also a vector, there may be some confusion between a matrix (which is capital) and a laplace variable (which is often denoted by a capital). 
